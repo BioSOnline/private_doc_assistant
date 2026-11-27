@@ -1,0 +1,46 @@
+name: private_doc_assistant
+description: >-
+  Offline, private document assistant for Android and iOS: on-device LLM,
+  on-device embeddings and hybrid (dense + BM25) retrieval over your PDFs and
+  notes, with citations, metrics and a retrieval eval harness.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  # pdfrx 3.2 needs Flutter 3.50 / Dart 3.14; llamadart needs Dart >= 3.10.7.
+  sdk: ^3.10.7
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # llama.cpp (GGUF) runtime for the chat model and the embedding model.
+  llamadart: ^0.24.0
+  # SQLite via FFI; bundles its own SQLite (FTS5 enabled) through build hooks.
+  sqlite3: ^3.9.0
+  # PDFium-based PDF text extraction.
+  pdfrx: ^3.2.0
+  file_picker: ^13.4.0
+  flutter_secure_storage: ^11.2.0
+  path_provider: ^2.1.5
+  crypto: ^3.0.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/sample_corpus/
+    - assets/eval/
+
+# Optional: compile sqlite-vec into the bundled SQLite (README, "Enabling
+# sqlite-vec"). Run tool/build_sqlite_vec.sh first, then uncomment:
+#
+# hooks:
+#   user_defines:
+#     sqlite3:
+#       source: source
+#       path: third_party/sqlite_vec_amalgamation/sqlite3.c
