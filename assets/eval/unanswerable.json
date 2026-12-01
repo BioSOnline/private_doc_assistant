@@ -1,0 +1,42 @@
+[
+  {
+    "id": "u01",
+    "question": "What is the salary of the Orion Labs CEO?"
+  },
+  {
+    "id": "u02",
+    "question": "How do I connect the X200 heat pump to Wi-Fi?"
+  },
+  {
+    "id": "u03",
+    "question": "What is Orion Labs' current share price?"
+  },
+  {
+    "id": "u04",
+    "question": "Can the X200 be powered directly by solar panels?"
+  },
+  {
+    "id": "u05",
+    "question": "Which programming language is the Atlas backend written in?"
+  },
+  {
+    "id": "u06",
+    "question": "What is the capital of Australia?"
+  },
+  {
+    "id": "u07",
+    "question": "How many employees work in the Lisbon office?"
+  },
+  {
+    "id": "u08",
+    "question": "What brand of Dutch oven is used for the sourdough?"
+  },
+  {
+    "id": "u09",
+    "question": "Does Orion Labs offer a company car?"
+  },
+  {
+    "id": "u10",
+    "question": "What is the refrigerant used in the X300 model?"
+  }
+]

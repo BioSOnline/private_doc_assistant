@@ -1,0 +1,302 @@
+[
+  {
+    "id": "q01",
+    "question": "Which city is Orion Labs headquartered in?",
+    "doc": "orion-handbook.pdf",
+    "page": 1
+  },
+  {
+    "id": "q02",
+    "question": "Who should I email if a handbook policy is unclear?",
+    "doc": "orion-handbook.pdf",
+    "page": 1
+  },
+  {
+    "id": "q03",
+    "question": "How long does a new joiner keep their onboarding buddy?",
+    "doc": "orion-handbook.pdf",
+    "page": 1
+  },
+  {
+    "id": "q04",
+    "question": "What are the core hours everyone must be available?",
+    "doc": "orion-handbook.pdf",
+    "page": 2
+  },
+  {
+    "id": "q05",
+    "question": "Which days of the week do teams come into the office?",
+    "doc": "orion-handbook.pdf",
+    "page": 2
+  },
+  {
+    "id": "q06",
+    "question": "How much is the monthly stipend for working from home?",
+    "doc": "orion-handbook.pdf",
+    "page": 2
+  },
+  {
+    "id": "q07",
+    "question": "Can I work from another country for a few weeks?",
+    "doc": "orion-handbook.pdf",
+    "page": 2
+  },
+  {
+    "id": "q08",
+    "question": "How many vacation days do I get per year?",
+    "doc": "orion-handbook.pdf",
+    "page": 3
+  },
+  {
+    "id": "q09",
+    "question": "What happens to unused leave days at the end of the year?",
+    "doc": "orion-handbook.pdf",
+    "page": 3
+  },
+  {
+    "id": "q10",
+    "question": "When do I need a doctor's note for sick leave?",
+    "doc": "orion-handbook.pdf",
+    "page": 3
+  },
+  {
+    "id": "q11",
+    "question": "How much parental leave does the non-birthing parent get?",
+    "doc": "orion-handbook.pdf",
+    "page": 3
+  },
+  {
+    "id": "q12",
+    "question": "What is the deadline for submitting expenses in Ledgerly?",
+    "doc": "orion-handbook.pdf",
+    "page": 4
+  },
+  {
+    "id": "q13",
+    "question": "What is the per diem for international trips?",
+    "doc": "orion-handbook.pdf",
+    "page": 4
+  },
+  {
+    "id": "q14",
+    "question": "When am I allowed to fly premium economy?",
+    "doc": "orion-handbook.pdf",
+    "page": 4
+  },
+  {
+    "id": "q15",
+    "question": "What should I do if my laptop is stolen?",
+    "doc": "orion-handbook.pdf",
+    "page": 5
+  },
+  {
+    "id": "q16",
+    "question": "Which password manager is mandatory?",
+    "doc": "orion-handbook.pdf",
+    "page": 5
+  },
+  {
+    "id": "q17",
+    "question": "How often are performance reviews held?",
+    "doc": "orion-handbook.pdf",
+    "page": 6
+  },
+  {
+    "id": "q18",
+    "question": "What is Orbit Time?",
+    "doc": "orion-handbook.pdf",
+    "page": 6
+  },
+  {
+    "id": "q19",
+    "question": "How does stock option vesting work?",
+    "doc": "orion-handbook.pdf",
+    "page": 7
+  },
+  {
+    "id": "q20",
+    "question": "What is the notice period after probation is confirmed?",
+    "doc": "orion-handbook.pdf",
+    "page": 8
+  },
+  {
+    "id": "q21",
+    "question": "How much refrigerant does the TX-200 contain?",
+    "doc": "thermia-x200-manual.pdf",
+    "page": 1
+  },
+  {
+    "id": "q22",
+    "question": "What is the COP of the X200 heat pump?",
+    "doc": "thermia-x200-manual.pdf",
+    "page": 1
+  },
+  {
+    "id": "q23",
+    "question": "How loud is the outdoor unit?",
+    "doc": "thermia-x200-manual.pdf",
+    "page": 1
+  },
+  {
+    "id": "q24",
+    "question": "How much space should I leave above the outdoor unit?",
+    "doc": "thermia-x200-manual.pdf",
+    "page": 2
+  },
+  {
+    "id": "q25",
+    "question": "What is the maximum pipe length between the indoor and outdoor units?",
+    "doc": "thermia-x200-manual.pdf",
+    "page": 2
+  },
+  {
+    "id": "q26",
+    "question": "When is part TX-200-DH needed?",
+    "doc": "thermia-x200-manual.pdf",
+    "page": 2
+  },
+  {
+    "id": "q27",
+    "question": "What circuit breaker does the heat pump need?",
+    "doc": "thermia-x200-manual.pdf",
+    "page": 3
+  },
+  {
+    "id": "q28",
+    "question": "What is the installer code for the commissioning menu?",
+    "doc": "thermia-x200-manual.pdf",
+    "page": 3
+  },
+  {
+    "id": "q29",
+    "question": "What flow temperature is recommended for underfloor heating?",
+    "doc": "thermia-x200-manual.pdf",
+    "page": 3
+  },
+  {
+    "id": "q30",
+    "question": "How long does Boost mode run?",
+    "doc": "thermia-x200-manual.pdf",
+    "page": 4
+  },
+  {
+    "id": "q31",
+    "question": "What temperature does holiday mode keep the house at?",
+    "doc": "thermia-x200-manual.pdf",
+    "page": 4
+  },
+  {
+    "id": "q32",
+    "question": "How do I make the heating warmer on cold days?",
+    "doc": "thermia-x200-manual.pdf",
+    "page": 4
+  },
+  {
+    "id": "q33",
+    "question": "How often should the air filter be cleaned?",
+    "doc": "thermia-x200-manual.pdf",
+    "page": 5
+  },
+  {
+    "id": "q34",
+    "question": "What water pressure is normal for the system?",
+    "doc": "thermia-x200-manual.pdf",
+    "page": 5
+  },
+  {
+    "id": "q35",
+    "question": "Is it a problem that the outdoor unit stops and steams for a few minutes?",
+    "doc": "thermia-x200-manual.pdf",
+    "page": 5
+  },
+  {
+    "id": "q36",
+    "question": "What does error E14 mean?",
+    "doc": "thermia-x200-manual.pdf",
+    "page": 6
+  },
+  {
+    "id": "q37",
+    "question": "Which framework was chosen for the new check-in app?",
+    "doc": "project-atlas-notes.md",
+    "page": 1
+  },
+  {
+    "id": "q38",
+    "question": "Is Project Atlas migrating away from PostgreSQL?",
+    "doc": "project-atlas-notes.md",
+    "page": 1
+  },
+  {
+    "id": "q39",
+    "question": "How are sync conflicts on consent flags resolved?",
+    "doc": "project-atlas-notes.md",
+    "page": 1
+  },
+  {
+    "id": "q40",
+    "question": "When does the Atlas pilot start and with how many clinics?",
+    "doc": "project-atlas-notes.md",
+    "page": 1
+  },
+  {
+    "id": "q41",
+    "question": "What is the minimum touch target size for accessibility?",
+    "doc": "project-atlas-notes.md",
+    "page": 1
+  },
+  {
+    "id": "q42",
+    "question": "Which is the oldest Android version Atlas will support?",
+    "doc": "project-atlas-notes.md",
+    "page": 1
+  },
+  {
+    "id": "q43",
+    "question": "What budget was approved for Project Atlas?",
+    "doc": "project-atlas-notes.md",
+    "page": 1
+  },
+  {
+    "id": "q44",
+    "question": "What feeding ratio does the starter Bruno use?",
+    "doc": "sourdough-log.txt",
+    "page": 1
+  },
+  {
+    "id": "q45",
+    "question": "What hydration does the standard loaf use?",
+    "doc": "sourdough-log.txt",
+    "page": 1
+  },
+  {
+    "id": "q46",
+    "question": "How long is bulk fermentation at 24 degrees?",
+    "doc": "sourdough-log.txt",
+    "page": 1
+  },
+  {
+    "id": "q47",
+    "question": "At what temperature does the bread bake with the lid on?",
+    "doc": "sourdough-log.txt",
+    "page": 1
+  },
+  {
+    "id": "q48",
+    "question": "Why was my crumb dense and gummy?",
+    "doc": "sourdough-log.txt",
+    "page": 1
+  },
+  {
+    "id": "q49",
+    "question": "How long should the dough stay in the fridge overnight?",
+    "doc": "sourdough-log.txt",
+    "page": 1
+  },
+  {
+    "id": "q50",
+    "question": "Which bake gave the best result?",
+    "doc": "sourdough-log.txt",
+    "page": 1
+  }
+]
