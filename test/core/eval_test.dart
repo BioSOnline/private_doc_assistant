@@ -10,10 +10,10 @@ import '../fakes/fakes.dart';
 
 /// Returns a fixed ranking per (mode, question).
 class _ScriptedRetriever implements Retriever {
-  _ScriptedRetriever(this.script, {this.topSim = 0.9});
+  _ScriptedRetriever(this.script);
 
   final Map<RetrievalMode, Map<String, List<StoredChunk>>> script;
-  final double topSim;
+  static const double _topSim = 0.9;
 
   @override
   Future<RetrievalResult> retrieve(String query,
@@ -26,7 +26,7 @@ class _ScriptedRetriever implements Retriever {
       chunks: [for (final c in chunks) RetrievedChunk(chunk: c, score: 1)],
       denseIds: ids,
       keywordIds: ids,
-      topDenseSimilarity: ids.isEmpty ? null : topSim,
+      topDenseSimilarity: ids.isEmpty ? null : _topSim,
       embedLatency: Duration.zero,
       searchLatency: Duration.zero,
       totalLatency: const Duration(milliseconds: 2),
