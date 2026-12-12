@@ -14,6 +14,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  material_ui: ^1.12.0
   # llama.cpp (GGUF) runtime for the chat model and the embedding model.
   llamadart: ^0.24.0
   # SQLite via FFI; bundles its own SQLite (FTS5 enabled) through build hooks.

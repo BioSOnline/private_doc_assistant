@@ -1,6 +1,6 @@
 import 'package:file_picker/file_picker.dart'
     show FilePicker, FileType, PlatformFile;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:private_doc_assistant/src/app/app_controller.dart';
 import 'package:private_doc_assistant/src/core/models.dart';
 import 'package:private_doc_assistant/src/infra/extract/text_extractors.dart';

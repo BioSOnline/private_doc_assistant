@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:private_doc_assistant/src/app/app_controller.dart';
 import 'package:private_doc_assistant/src/core/retrieval/retriever.dart';
 import 'package:private_doc_assistant/src/core/settings/app_settings.dart';

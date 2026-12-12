@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:file_picker/file_picker.dart' show FilePicker, FileType;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:private_doc_assistant/src/app/app_controller.dart';
 import 'package:private_doc_assistant/src/core/eval/eval_runner.dart';
