@@ -77,6 +77,9 @@ List<EvalQuestion> parseEvalSet(String source) {
       page: pageNumber,
     ));
   }
+  if (questions.isEmpty) {
+    throw const EvalSetFormatException('Eval set contains no questions');
+  }
   return questions;
 }
 

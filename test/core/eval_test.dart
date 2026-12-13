@@ -90,6 +90,7 @@ void main() {
       expect(() => parseEvalSet('[{"question": "A?", "doc": "a", "page": 0}]'),
           throwsA(isA<EvalSetFormatException>()));
       expect(() => parseEvalSet(''), throwsA(isA<EvalSetFormatException>()));
+      expect(() => parseEvalSet('[]'), throwsA(isA<EvalSetFormatException>()));
     });
 
     test('question lists accept strings or objects', () {
