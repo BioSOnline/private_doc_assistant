@@ -26,12 +26,14 @@ class InMemoryVectorStore implements VectorStore {
     _vectors[chunkId] = vector;
     _docOf[chunkId] = docId;
     _matrix = null;
+    _ids = null;
   }
 
   void clear() {
     _vectors.clear();
     _docOf.clear();
     _matrix = null;
+    _ids = null;
   }
 
   @override
@@ -55,6 +57,7 @@ class InMemoryVectorStore implements VectorStore {
     _vectors.removeWhere((chunkId, _) => _docOf[chunkId] == docId);
     _docOf.removeWhere((_, d) => d == docId);
     _matrix = null;
+    _ids = null;
   }
 
   @override

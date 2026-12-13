@@ -39,7 +39,7 @@ List<RankedHit> topKByDot(
 ) {
   final dim = query.length;
   assert(matrix.length == ids.length * dim);
-  if (k <= 0 || ids.isEmpty) {
+  if (dim == 0 || k <= 0 || ids.isEmpty) {
     return const [];
   }
   final best = <RankedHit>[];

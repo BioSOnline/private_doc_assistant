@@ -133,6 +133,7 @@ void main() {
       final top = topKByDot(query, matrix, ids, 10);
       expect([for (final h in top) h.id],
           [for (final h in expected.take(10)) h.id]);
+      expect(topKByDot(Float32List(0), Float32List(0), [1], 5), isEmpty);
     });
 
     test('BLOB round trip', () {
