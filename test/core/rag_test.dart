@@ -204,13 +204,16 @@ void main() {
     });
 
     test('unsupported model output is replaced by I don\'t know', () async {
-      final llm = FakeLlm(['The warranty is seven years and covers lasers.']);
+      final llm =
+          FakeLlm(['The warranty is seven years and covers lasers [2].']);
       final events = await service(_retrieval(topSim: 0.8), llm)
           .ask('Warranty?', policy: policy)
           .toList();
       final answer = (events.last as AskCompleted).answer;
       expect(answer.displayText, kIdkUserMessage);
       expect(answer.suppressedUnsupportedAnswer, isTrue);
+      expect(answer.citedSources, isEmpty);
+      expect(answer.verdict!.citedSources, [2]);
       expect(answer.rawText, contains('lasers'));
       expect(answer.metrics.grounded, isFalse);
     });

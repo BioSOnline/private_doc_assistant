@@ -246,9 +246,9 @@ class AskService {
       rawText: rawText,
       decision: decision,
       sources: prompt.sources,
-      citedSources: [
-        for (final n in verdict.citedSources) prompt.sources[n - 1],
-      ],
+      citedSources: showModelText
+          ? [for (final n in verdict.citedSources) prompt.sources[n - 1]]
+          : const [],
       verdict: verdict,
       metrics: m,
       generatorName: generator.name,
