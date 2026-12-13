@@ -156,7 +156,8 @@ class ModelDownloader {
 
     if (offset < total) {
       yield DownloadProgress(DownloadPhase.connecting, offset, total);
-      final response = await _open(Uri.parse(spec.url), offset);
+      final response = await _open(Uri.parse(spec.url), offset,
+          cancelToken: cancelToken);
       final bool append;
       switch (response.statusCode) {
         case 206:
@@ -172,7 +173,9 @@ class ModelDownloader {
           offset = 0;
         case 416:
           await response.body.drain<void>();
-          await part.delete();
+          if (await part.exists()) {
+            await part.delete();
+          }
           throw const DownloadException(
               'Server could not resume; the partial file was discarded. '
               'Please retry.');
@@ -233,13 +236,24 @@ class ModelDownloader {
     yield DownloadProgress(DownloadPhase.done, total, total);
   }
 
-  Future<TransportResponse> _open(Uri url, int offset) async {
+  Future<TransportResponse> _open(
+    Uri url,
+    int offset, {
+    CancelToken? cancelToken,
+  }) async {
     var current = url;
     for (var hop = 0; hop <= maxRedirects; hop++) {
+      if (cancelToken?.isCancelled ?? false) {
+        throw const DownloadCancelledException();
+      }
       final response = await transport.get(current, headers: {
         'accept-encoding': 'identity',
         if (offset > 0) 'range': 'bytes=$offset-',
       });
+      if (cancelToken?.isCancelled ?? false) {
+        await response.body.drain<void>();
+        throw const DownloadCancelledException();
+      }
       if (!_isRedirect(response.statusCode)) {
         return response;
       }

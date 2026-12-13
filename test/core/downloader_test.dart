@@ -182,6 +182,37 @@ void main() {
     expect(await dl.isInstalled(spec), isTrue);
   });
 
+  test('cancelling while redirecting drains response and skips next hop',
+      () async {
+    final token = CancelToken();
+    var drained = false;
+    final transport = _CallbackTransport((url) async {
+      token.cancel();
+      return TransportResponse(
+        statusCode: 302,
+        headers: {'location': FakeServer.cdn.toString()},
+        body: Stream<List<int>>.fromIterable([
+          [1, 2, 3],
+        ]).map((chunk) {
+          drained = true;
+          return chunk;
+        }),
+      );
+    });
+    final dl = ModelDownloader(
+      directory: dir.path,
+      transport: transport,
+      progressInterval: Duration.zero,
+      hasher: sha256OfFile,
+    );
+    await expectLater(
+      dl.download(specFor(data), cancelToken: token).toList(),
+      throwsA(isA<DownloadCancelledException>()),
+    );
+    expect(transport.calls, 1);
+    expect(drained, isTrue);
+  });
+
   test('Content-Range parsing', () {
     expect(parseContentRangeStart('bytes 100-199/1000'), 100);
     expect(parseContentRangeStart(null), isNull);
@@ -218,4 +249,18 @@ class _UnsendableCaller {
   final ReceivePort port = ReceivePort();
 
   Future<String> hash(String path) => sha256OfFileInIsolate(path);
+}
+
+class _CallbackTransport implements HttpTransport {
+  _CallbackTransport(this._handler);
+
+  final Future<TransportResponse> Function(Uri url) _handler;
+  int calls = 0;
+
+  @override
+  Future<TransportResponse> get(Uri url,
+      {Map<String, String> headers = const {}}) {
+    calls++;
+    return _handler(url);
+  }
 }
