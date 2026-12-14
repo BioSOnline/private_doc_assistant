@@ -116,7 +116,7 @@ class _ModelCard extends StatelessWidget {
         ));
       }
       actions.add(TextButton(
-        onPressed: () => app.deleteModel(spec),
+        onPressed: () => _confirmDelete(context),
         child: const Text('Delete'),
       ));
     } else if (state.running) {
@@ -173,5 +173,31 @@ class _ModelCard extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  Future<void> _confirmDelete(BuildContext context) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Delete model?'),
+        content: Text(
+          '${spec.displayName} (${formatBytes(spec.sizeBytes)}) will be '
+          'removed from this device. You can download it again later.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
+    if (ok ?? false) {
+      await app.deleteModel(spec);
+    }
   }
 }
