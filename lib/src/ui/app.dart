@@ -77,6 +77,17 @@ class _HomeShellState extends State<HomeShell> {
       appBar: AppBar(
         title: Text(_titles[_index]),
         actions: [
+          if (_index == 1)
+            ListenableBuilder(
+              listenable: widget.chat,
+              builder: (context, _) => widget.chat.turns.isEmpty
+                  ? const SizedBox.shrink()
+                  : IconButton(
+                      tooltip: 'Clear chat',
+                      icon: const Icon(Icons.delete_sweep_outlined),
+                      onPressed: widget.chat.busy ? null : widget.chat.clear,
+                    ),
+            ),
           ListenableBuilder(
             listenable: app,
             builder: (context, _) => _PrivacyChip(

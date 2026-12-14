@@ -43,8 +43,9 @@ class _AskScreenState extends State<AskScreen> {
   }
 
   void _send() {
+    final ready = widget.app.embedderReady && widget.app.llmReady;
     final text = _input.text;
-    if (text.trim().isEmpty) {
+    if (!ready || widget.chat.busy || text.trim().isEmpty) {
       return;
     }
     _input.clear();
@@ -104,7 +105,8 @@ class _AskScreenState extends State<AskScreen> {
                         minLines: 1,
                         maxLines: 4,
                         textInputAction: TextInputAction.send,
-                        onSubmitted: (_) => _send(),
+                        onSubmitted:
+                            ready && !chat.busy ? (_) => _send() : null,
                         decoration: InputDecoration(
                           hintText: _forceCloud
                               ? 'Ask (will leave the device)...'
