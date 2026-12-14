@@ -164,6 +164,7 @@ class AppController extends ChangeNotifier {
   final Map<String, CancelToken> _cancelTokens = {};
   ImportJob? _importJob;
   String? _lastImportMessage;
+  bool _importBusy = false;
 
   AppSettings get settings => _settings;
   bool get hasApiKey => _hasApiKey;
@@ -297,12 +298,83 @@ class AppController extends ChangeNotifier {
 
   /// Imports one file from a byte stream (e.g. a file-picker result).
   Future<void> importStream(String fileName, Stream<List<int>> bytes) async {
-    final safeName = fileName.replaceAll(RegExp(r'[\\/:*?"<>|]'), '_');
+    if (_importBusy) {
+      return;
+    }
+    _importBusy = true;
+    try {
+      await _runImportStream(fileName, bytes);
+    } finally {
+      _importBusy = false;
+    }
+  }
+
+  Future<void> importSampleCorpus() async {
+    if (_importBusy) {
+      return;
+    }
+    _importBusy = true;
+    var imported = 0;
+    var skipped = 0;
+    final failed = <String>[];
+    var blocked = false;
+    try {
+      for (final name in kSampleCorpus) {
+        try {
+          final data = await rootBundle.load('assets/sample_corpus/$name');
+          final bytes =
+              data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+          final outcome = await _runImportStream(name, Stream.value(bytes));
+          switch (outcome) {
+            case _ImportOutcome.imported:
+              imported++;
+            case _ImportOutcome.skipped:
+              skipped++;
+            case _ImportOutcome.blocked:
+              blocked = true;
+            case _ImportOutcome.failed:
+              failed.add(name);
+          }
+          if (blocked) {
+            break;
+          }
+        } catch (_) {
+          failed.add(name);
+        }
+      }
+      if (!blocked) {
+        if (failed.isNotEmpty) {
+          _lastImportMessage =
+              'Sample corpus: $imported imported, ${failed.length} failed '
+              '(${failed.join(', ')}).';
+        } else if (imported == 0 && skipped > 0) {
+          _lastImportMessage = 'Sample corpus is already in your library.';
+        } else {
+          final noun = imported == 1 ? 'document' : 'documents';
+          _lastImportMessage = 'Imported $imported sample $noun.';
+        }
+        notifyListeners();
+      }
+    } finally {
+      _importBusy = false;
+    }
+  }
+
+  Future<_ImportOutcome> _runImportStream(
+    String fileName,
+    Stream<List<int>> bytes,
+  ) async {
+    final cleaned = fileName.replaceAll(RegExp(r'[\\/:*?"<>|]'), '_').trim();
+    final safeName = cleaned.isEmpty ? 'document' : cleaned;
     final copy = File('${workDir.path}/'
         '${DateTime.now().microsecondsSinceEpoch}_$safeName');
-    await bytes.pipe(copy.openWrite());
     try {
-      await _importFile(copy.path, safeName);
+      await bytes.pipe(copy.openWrite());
+      return await _importFile(copy.path, safeName);
+    } catch (e) {
+      _lastImportMessage = 'Could not import $safeName: $e';
+      notifyListeners();
+      return _ImportOutcome.failed;
     } finally {
       if (await copy.exists()) {
         await copy.delete();
@@ -310,24 +382,16 @@ class AppController extends ChangeNotifier {
     }
   }
 
-  Future<void> importSampleCorpus() async {
-    for (final name in kSampleCorpus) {
-      final data = await rootBundle.load('assets/sample_corpus/$name');
-      final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
-      await importStream(name, Stream.value(bytes));
-    }
-  }
-
-  Future<void> _importFile(String path, String fileName) async {
+  Future<_ImportOutcome> _importFile(String path, String fileName) async {
     if (!embedderReady) {
       _lastImportMessage = 'Download the embedding model first.';
       notifyListeners();
-      return;
+      return _ImportOutcome.blocked;
     }
     if (!extractor.supports(fileName)) {
       _lastImportMessage = 'Unsupported file: $fileName';
       notifyListeners();
-      return;
+      return _ImportOutcome.failed;
     }
     try {
       _setJob(fileName, 'Hashing', null);
@@ -359,8 +423,10 @@ class AppController extends ChangeNotifier {
       }
       _lastImportMessage =
           skipped ? '$fileName is already in your library.' : 'Imported $fileName';
+      return skipped ? _ImportOutcome.skipped : _ImportOutcome.imported;
     } catch (e) {
       _lastImportMessage = 'Could not import $fileName: $e';
+      return _ImportOutcome.failed;
     } finally {
       _importJob = null;
       _documents = await documentStore.listDocuments();
@@ -426,3 +492,5 @@ class AppController extends ChangeNotifier {
     super.dispose();
   }
 }
+
+enum _ImportOutcome { imported, skipped, blocked, failed }
