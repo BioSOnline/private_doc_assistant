@@ -24,7 +24,10 @@ class OpenAiCompatibleClient implements TextGenerator {
   HttpClientRequest? _request;
 
   /// Host the data is sent to, shown in the "left device" indicator.
-  String get host => Uri.tryParse(baseUrl)?.host ?? baseUrl;
+  String get host {
+    final parsed = Uri.tryParse(baseUrl);
+    return parsed != null && parsed.host.isNotEmpty ? parsed.host : baseUrl;
+  }
 
   @override
   String get name => '$model @ $host';

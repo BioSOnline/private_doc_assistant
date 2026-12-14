@@ -101,7 +101,11 @@ class AppDatabase {
       db.execute('COMMIT');
       return result;
     } catch (_) {
-      db.execute('ROLLBACK');
+      try {
+        db.execute('ROLLBACK');
+      } catch (_) {
+        // Keep the original error if SQLite already rolled back.
+      }
       rethrow;
     }
   }
@@ -350,11 +354,13 @@ class SqliteVecVectorStore implements VectorStore {
 
   @override
   Future<void> deleteDocument(int docId) async {
-    _adb.db.execute(
-        'DELETE FROM chunk_vec WHERE rowid IN '
-        '(SELECT chunk_id FROM chunk_vectors WHERE doc_id = ?)',
-        [docId]);
-    _adb.db.execute('DELETE FROM chunk_vectors WHERE doc_id = ?', [docId]);
+    _adb.transaction(() {
+      _adb.db.execute(
+          'DELETE FROM chunk_vec WHERE rowid IN '
+          '(SELECT chunk_id FROM chunk_vectors WHERE doc_id = ?)',
+          [docId]);
+      _adb.db.execute('DELETE FROM chunk_vectors WHERE doc_id = ?', [docId]);
+    });
   }
 
   @override

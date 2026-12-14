@@ -6,6 +6,7 @@ import 'package:private_doc_assistant/src/core/metrics/query_metrics.dart';
 import 'package:private_doc_assistant/src/core/rag/routing.dart';
 import 'package:private_doc_assistant/src/core/retrieval/retriever.dart';
 import 'package:private_doc_assistant/src/core/settings/app_settings.dart';
+import 'package:private_doc_assistant/src/infra/cloud/openai_compatible_client.dart';
 
 void main() {
   group('AppSettings', () {
@@ -136,5 +137,25 @@ void main() {
       expect(summary.fullyOnDeviceShare, 1);
       expect(summary.maxQueryPeakRssBytes, 1 << 30);
     });
+  });
+
+  test('OpenAiCompatibleClient.host falls back when URL has no host', () {
+    final full = OpenAiCompatibleClient(
+      baseUrl: 'https://api.example.com/v1',
+      model: 'm',
+      apiKey: 'k',
+    );
+    final raw = OpenAiCompatibleClient(
+      baseUrl: 'my-local-endpoint',
+      model: 'm',
+      apiKey: 'k',
+    );
+    try {
+      expect(full.host, 'api.example.com');
+      expect(raw.host, 'my-local-endpoint');
+    } finally {
+      full.close();
+      raw.close();
+    }
   });
 }
