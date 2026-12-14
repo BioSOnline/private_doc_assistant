@@ -1,6 +1,7 @@
 import 'dart:convert';
 
-import 'package:file_picker/file_picker.dart' show FilePicker, FileType;
+import 'package:file_picker/file_picker.dart'
+    show FilePicker, FileType, PlatformFile;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:private_doc_assistant/src/app/app_controller.dart';
@@ -49,10 +50,17 @@ class _EvalScreenState extends State<EvalScreen> {
 
   Future<void> _pickFile() async {
     try {
-      final files = await FilePicker.pickFiles(
-        type: FileType.custom,
-        allowedExtensions: const ['json', 'jsonl'],
-      );
+      List<PlatformFile> files;
+      try {
+        files = await FilePicker.pickFiles(
+          type: FileType.custom,
+          allowedExtensions: const ['json', 'jsonl'],
+        );
+      } catch (_) {
+        // Some Android versions have no MIME type for ".jsonl"; fall back to
+        // any file and let parseEvalSet validate the contents.
+        files = await FilePicker.pickFiles();
+      }
       if (files.isEmpty) {
         return;
       }
@@ -204,7 +212,9 @@ class _EvalScreenState extends State<EvalScreen> {
           ),
         if (progress != null) ...[
           const SizedBox(height: 12),
-          LinearProgressIndicator(value: progress.done / progress.total),
+          LinearProgressIndicator(
+              value:
+                  progress.total > 0 ? progress.done / progress.total : null),
           const SizedBox(height: 4),
           Text('${progress.label}: ${progress.done}/${progress.total}',
               style: theme.textTheme.bodySmall),
